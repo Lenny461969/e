@@ -1072,6 +1072,51 @@
     #chatApp.side-open .chat-side{ transform: none; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
     .chat-burger{ display: block; }
   }
+  .pp-ov{ position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6,10,16,0.82); }
+  .pp-ov[hidden]{ display: none; }
+  .pp-card{ width: 100%; max-width: 760px; max-height: 100%; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px; }
+  .pp-head{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--panel-edge); }
+  .pp-head h2{ font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin: 0; }
+  .pp-body{ overflow-y: auto; padding: 6px 20px 24px; font-size: 14px; line-height: 1.65; color: var(--text); }
+  .pp-body:focus{ outline: none; }
+  .pp-body h3{ font-family: 'Space Grotesk', sans-serif; font-size: 14.5px; margin: 22px 0 6px; color: var(--accent); }
+  .pp-body p{ margin: 0 0 10px; }
+  .pp-body ul{ margin: 0 0 10px; padding-left: 20px; }
+  .pp-body li{ margin-bottom: 6px; }
+  .pp-note{ color: var(--muted); font-size: 12.5px; }
+  .pp-todo{ background: rgba(255,180,84,0.2); color: #ffb454; padding: 0 5px; border-radius: 3px; }
+  /* --- Chat: Tabs, Anhänge, Support, Sprachchat --- */
+  .chat-head{ flex-wrap: wrap; }
+  .chat-tabs{ display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px; padding: 3px; }
+  .chat-tab{ background: transparent; border: none; color: var(--muted); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .chat-tab.on{ background: var(--accent-dim); color: var(--accent); }
+  .chat-tab:hover:not(.on){ color: var(--text); }
+  .chat-compose{ flex-direction: column; align-items: stretch; gap: 8px; position: relative; }
+  .chat-compose-row{ display: flex; gap: 8px; align-items: flex-end; }
+  .chat-gifbtn{ font-family: 'JetBrains Mono', monospace; font-size: 11px; width: auto; padding: 0 8px; }
+  .chat-pending{ display: flex; align-items: center; gap: 10px; padding: 6px; border: 1px dashed var(--panel-edge); border-radius: 8px; }
+  .chat-pending img{ max-height: 70px; max-width: 120px; border-radius: 6px; }
+  .chat-pending .ch-gif{ height: 90px; width: 150px; }
+  .chat-emoji{ position: absolute; bottom: 100%; left: 16px; z-index: 6; display: flex; flex-wrap: wrap; gap: 2px; width: 250px; padding: 8px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+  .chat-emoji button{ background: none; border: none; font-size: 20px; cursor: pointer; padding: 4px; border-radius: 6px; }
+  .chat-emoji button:hover{ background: rgba(255,255,255,0.08); }
+  .ch-img{ display: block; max-width: min(320px, 100%); max-height: 320px; border-radius: 8px; margin-top: 6px; cursor: zoom-in; background: rgba(255,255,255,0.04); }
+  .ch-gif{ display: block; width: min(320px, 100%); height: 240px; border: none; border-radius: 8px; margin-top: 6px; background: rgba(255,255,255,0.04); }
+  video.ch-gif{ height: auto; max-height: 320px; object-fit: contain; }
+  .chat-light{ position: absolute; inset: 0; z-index: 8; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+  .chat-light img{ max-width: 100%; max-height: 100%; border-radius: 8px; }
+  .cs-note{ color: var(--muted); font-size: 12.5px; line-height: 1.5; padding: 4px 8px; }
+  .chat-voice{ padding: 10px 16px; border-bottom: 1px solid var(--panel-edge); background: rgba(0,229,204,0.05); }
+  .vc-row{ display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+  .vc-btns{ display: flex; gap: 6px; flex-wrap: wrap; }
+  .vc-btns .on{ background: rgba(255,93,108,0.16); border-color: var(--danger); color: var(--danger); }
+  .vc-peers{ display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .vc-peer{ display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--panel-edge); border-radius: 20px; font-size: 12.5px; }
+  .vc-peer small{ color: var(--muted); }
+  .vc-pm{ width: 26px; height: 26px; font-size: 13px; }
+  @media (max-width: 720px){
+    .chat-title{ order: 5; flex-basis: 100%; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -1139,6 +1184,7 @@
       <button class="xfer-btn" id="xferBtn">Auf anderes Gerät übertragen</button>
       <button class="clear-btn" id="chatBtn" hidden>Chat</button>
       <button class="clear-btn" id="accBtn" hidden>Konto</button>
+      <button class="clear-btn" id="privacyBtn">Datenschutz</button>
       <button class="clear-btn" id="logoutBtn">Abmelden</button>
       <button class="clear-btn" id="clearDone">Erledigte löschen</button>
     </span>
@@ -1184,6 +1230,7 @@
     <div class="auth-foot">
       <button type="button" class="clear-btn" id="authRestore">Backup-Datei einlesen</button>
       <button type="button" class="clear-btn" id="authOwner" hidden>Inhaber-Konto einrichten</button>
+      <button type="button" class="clear-btn" id="authPrivacyBtn">Datenschutz</button>
       <input type="file" id="authFile" accept="application/json,.json" hidden>
     </div>
   </form>
@@ -4740,10 +4787,10 @@ var qrcode = function() {
         this.waiters.push(f);
       });
     }
-    async pub(topic, str){
+    async pub(topic, str, live){
       if(!this.ready && !(await this.waitReady(5000))) return false;
       const pid = this.nextPid();
-      const pkt = mqPkt(0x33, mqCat([mqStr(topic), Uint8Array.of(pid >> 8, pid & 255), U8(str)]));   // QoS 1 + retain
+      const pkt = mqPkt(live ? 0x32 : 0x33, mqCat([mqStr(topic), Uint8Array.of(pid >> 8, pid & 255), U8(str)]));   // QoS 1 + retain
       return new Promise(res => {
         const t = setTimeout(() => { this.acks.delete(pid); res(false); }, 9000);
         this.acks.set(pid, ok => { clearTimeout(t); res(ok); });
@@ -4778,9 +4825,9 @@ var qrcode = function() {
       }
       if(h) try{ h(str, link.idx, topic); }catch(e){ console.error(e); }
     }
-    async pub(topic, str){
+    async pub(topic, str, live){
       this.start();
-      const r = await Promise.all(this.links.map(l => l.pub(topic, str)));
+      const r = await Promise.all(this.links.map(l => l.pub(topic, str, live)));
       return r.filter(Boolean).length;
     }
     // Einmaliges Nachschlagen einer retained-Nachricht (z. B. beim Anmelden auf einem neuen Gerät).
@@ -5829,13 +5876,17 @@ var qrcode = function() {
     { id: 'dm', n: 'Direktnachrichten schreiben' },
     { id: 'channel_create', n: 'Kanäle und Gruppen erstellen' },
     { id: 'ownchan', n: 'Eigenen Kanal betreiben' },
-    { id: 'report', n: 'Nutzer und Nachrichten melden' }
+    { id: 'report', n: 'Nutzer und Nachrichten melden' },
+    { id: 'media', n: 'Bilder und GIFs senden' },
+    { id: 'support', n: 'Support nutzen (Chat mit dem Team)' },
+    { id: 'voice', n: 'Sprachchat nutzen' },
+    { id: 'support_staff', n: 'Support-Team: Anfragen beantworten' }
   ];
   const PERM_IDS = PERMS.map(p => p.id);
 
   const OWN = { rec: null, signPub: null, ecdhPub: null, me: null, waiters: [], netWait: false, seenNet: false, users: new Map(), ctls: new Map(), reports: new Map(), ui: null, timer: null };
   const ME = { ctl: null, t: null, subFor: '', regTimer: null };
-  const PEND = { roles: null, ctl: null };
+  const PEND = { roles: null, ctl: null, staff: null };
   let ROLES = { rev: 0, roles: [], def: PERM_IDS.slice() };
 
   // ---- Kryptografie ----
@@ -5889,6 +5940,7 @@ var qrcode = function() {
     OWN.waiters.splice(0).forEach(f => f(true));
     refreshOwnerLink();
     if(PEND.roles){ const s = PEND.roles; PEND.roles = null; onRolesMsg(s); }
+    if(PEND.staff){ const s = PEND.staff; PEND.staff = null; onStaffMsg(s); }
     if(ACC) ownerAfterEnter();
   }
   async function onOwnMsg(str){
@@ -5917,9 +5969,12 @@ var qrcode = function() {
       if(c && await validOwnRec(c)) await setOwnRec(c);
       const rc = lsGet(ROLES_KEY, null);
       if(rc) await onRolesMsg(JSON.stringify(rc));
+      const sc = lsGet(STAFF_KEY, null);
+      if(sc) await onStaffMsg(JSON.stringify(sc));
     }catch(e){ console.error(e); }
     hub.on(OWN_TOPIC, onOwnMsg);
     hub.on(ROLES_TOPIC, onRolesMsg);
+    hub.on(STAFF_TOPIC, onStaffMsg);
     setTimeout(() => {
       OWN.netWait = true; refreshOwnerLink();
       if(!OWN.seenNet && OWN.rec && hub.up() > 0) hub.pub(OWN_TOPIC, JSON.stringify(OWN.rec));   // Eintrag wiederherstellen, falls die Server ihn vergessen haben
@@ -5963,7 +6018,7 @@ var qrcode = function() {
     const mark = (el, ok) => { if(!el) return; el.disabled = !ok; el.classList.toggle('noperm', !ok); };
     mark(addBtn, can('add')); mark(input, can('add')); mark(clearDoneBtn, can('clear'));
     mark(document.getElementById('xferBtn'), can('transfer'));
-    const cb = document.getElementById('chatBtn'); if(cb){ cb.hidden = !ACC; mark(cb, can('chat_read')); }
+    const cb = document.getElementById('chatBtn'); if(cb){ cb.hidden = !ACC; mark(cb, can('chat_read') || can('support') || iAmStaff()); }
     const bg = document.getElementById('bgToggle'); if(bg) bg.classList.toggle('noperm', !can('bg'));
     list.classList.toggle('np-toggle', !can('toggle'));
     list.classList.toggle('np-delete', !can('delete'));
@@ -6107,6 +6162,7 @@ var qrcode = function() {
     hub.on(REG_WILD, onRegMsg);
     hub.on(CTL_WILD, onCtlWild);
     hub.on(RP_WILD, onRpMsg);
+    setTimeout(ownerPublishStaff, 6000);
     applyPerms();
     return true;
   }
@@ -6150,7 +6206,7 @@ var qrcode = function() {
     nx.warns = nx.warns.slice(-20);
     nx.sig = await ecSignWith(OWN.me.sign, ctlText(nx));
     const n = await hub.pub((await topicsFor(u.n)).ctl, JSON.stringify(nx));
-    if(n > 0) OWN.ctls.set(u.h, nx);
+    if(n > 0){ OWN.ctls.set(u.h, nx); ownerPublishStaff(); }
     return n > 0;
   }
   async function publishRoles(roles, def){
@@ -6160,6 +6216,7 @@ var qrcode = function() {
     if(n > 0){
       ROLES = { rev: b.rev, roles: b.roles, def: b.def };
       lsSet(ROLES_KEY, b);
+      ownerPublishStaff();
     }
     return n > 0;
   }
@@ -6195,7 +6252,8 @@ var qrcode = function() {
     }
     const users = Array.from(OWN.users.values()).sort((a, b) => b.s - a.s);
     let h = '<div class="acct-sec"><h4>Konten (' + users.length + ')</h4>' +
-      '<p class="xfer-note">Hier erscheinen alle Konten, die sich angemeldet haben, seit das Inhaber-Konto besteht. Wer sich noch nie danach angemeldet hat, taucht erst beim nächsten Login auf.</p>';
+      '<p class="xfer-note">Hier erscheinen alle Konten, die sich angemeldet haben, seit das Inhaber-Konto besteht. Wer sich noch nie danach angemeldet hat, taucht erst beim nächsten Login auf.</p>' +
+      '<p class="xfer-note">Support-Team: ' + (STAFF.names.length ? STAFF.names.map(n => '@' + esc(n)).join(', ') : 'noch niemand – gib einer Rolle das Recht „Support-Team“ und weise sie einem Konto zu.') + '</p>';
     users.forEach(u => {
       const c = OWN.ctls.get(u.h), warns = c ? c.warns : [];
       const open = warns.filter(w => u.a.indexOf(w.id) < 0).length;
@@ -6391,8 +6449,9 @@ var qrcode = function() {
   const NSX = 'mt/' + NS;
   const META_WILD = NSX + '/m/#', RP_WILD = NSX + '/rp/#';
   const CID_KEY = 'mission_cid_v1:', PIN_KEY = 'mission_pins_v1', PRIV_KEY = 'mission_chpriv_v1:';
-  const CHDEL_KEY = 'mission_chdel_v1', REPORTED_KEY = 'mission_reported_v1';
-  const MSG_TTL = 14 * 86400000, MSG_MAX_LEN = 1000, MSG_KEEP = 400;
+  const CHDEL_KEY = 'mission_chdel_v1', REPORTED_KEY = 'mission_reported_v1', ARCH_KEY = 'mission_arch_v1:', STAFF_KEY = 'mission_staff_v1';
+  const STAFF_TOPIC = NSX + '/staff';
+  const MSG_TTL = 14 * 86400000, SUP_TTL = 30 * 86400000, MSG_MAX_LEN = 1000, MSG_KEEP = 1000;
   const GENERAL = { id: 'general', kind: 'pub', name: 'allgemein', by: '' };
 
   // MQTT-Filter (+ und #) gegen ein Thema prüfen
@@ -6407,11 +6466,31 @@ var qrcode = function() {
   }
 
   const CHAT = {
-    el: null, open: false, cur: null, curFilter: null, msgs: new Map(), tomb: new Set(), metas: new Map(),
+    el: null, open: false, cur: null, curFilter: null, msgs: new Map(), tomb: new Map(), metas: new Map(),
     chdel: new Set(lsGet(CHDEL_KEY, [])), dm: new Map(), priv: [], h: '', token: 0, thread: null, lastSend: 0,
-    renderT: null, sideT: null, items: new Map(), subs: []
+    renderT: null, sideT: null, items: new Map(), subs: [],
+    mode: 'chat', lastChat: null, sup: new Map(), waiting: new Map(), netSeen: new Set(), arch: [], archT: null, pending: null
   };
-  const msgText = m => JSON.stringify(['msg', m.ch, m.id, m.n, m.ts, m.t, m.re || '']);
+  const msgText = m => JSON.stringify(['msg', m.ch, m.id, m.n, m.ts, m.t, m.re || '', m.x || '']);
+  const delText = o => JSON.stringify(['del', o.ch, o.del, o.by || '', o.ts]);
+  // Bilder: nur JPEG als Data-URL (wir rechnen jedes Bild selbst um); GIFs: nur Tenor (Einbettung oder Medien-Link)
+  const IMG_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+  const okImg = s => typeof s === 'string' && s.length > 40 && s.length <= 330000 && IMG_RE.test(s);
+  const okGif = g => typeof g === 'string' && (/^e\d{5,25}$/.test(g) || /^uhttps:\/\/(?:media|media1|c)\.tenor\.com\/[A-Za-z0-9_\-\/%.]{5,200}\.(?:gif|webp|mp4)$/.test(g));
+  function parseGif(s){
+    s = String(s || '').trim();
+    let m = /^https:\/\/tenor\.com\/(?:[a-z]{2}(?:-[A-Za-z]{2})?\/)?view\/[A-Za-z0-9%_\-]*-gif-(\d{5,25})(?:[\/?#].*)?$/.exec(s) ||
+            /^https:\/\/tenor\.com\/(?:[a-z]{2}(?:-[A-Za-z]{2})?\/)?embed\/(\d{5,25})(?:[\/?#].*)?$/.exec(s);
+    if(m) return 'e' + m[1];
+    return okGif('u' + s) ? 'u' + s : '';
+  }
+  const extraOf = async m => m.im ? 'i' + await sha256hex(m.im) : (m.gif ? 'g' + m.gif : '');
+  function gifHtml(g){
+    if(g[0] === 'e') return '<iframe class="ch-gif" src="https://tenor.com/embed/' + g.slice(1) + '" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" loading="lazy" title="GIF"></iframe>';
+    const u = g.slice(1);
+    return /\.mp4$/.test(u) ? '<video class="ch-gif" src="' + esc(u) + '" autoplay loop muted playsinline></video>'
+      : '<img class="ch-img" src="' + esc(u) + '" alt="GIF" referrerpolicy="no-referrer" loading="lazy">';
+  }
   const profText = p => JSON.stringify(['prof', p.n, p.sp, p.ep]);
   const metaText = o => JSON.stringify(['chan', o.id, o.k, o.name, o.by, o.ts]);
   const HASHES = new Map();
@@ -6517,20 +6596,30 @@ var qrcode = function() {
   function chatSub(filter, fn){ hub.on(filter, fn); CHAT.subs.push(filter); }
   async function openChat(){
     if(!ACC) return;
-    if(!can('chat_read')) return denied('chat_read');
+    if(!can('chat_read') && !supTab()) return denied('chat_read');
     buildShell();
     CHAT.open = true; CHAT.el.hidden = false;
     CHAT.h = await hashOf(ACC.user);
     loadPriv();
-    chatSub(META_WILD, onMeta);
-    chatSub(NSX + '/d/' + CHAT.h + '/#', (s, i, t) => ingestDm(s, t, 'in'));
-    chatSub(NSX + '/d/+/' + CHAT.h + '/#', (s, i, t) => ingestDm(s, t, 'out'));
-    selectChannel(CHAT.cur || GENERAL);
+    if(can('chat_read')){
+      chatSub(META_WILD, onMeta);
+      chatSub(NSX + '/d/' + CHAT.h + '/#', (s, i, t) => ingestDm(s, t, 'in'));
+      chatSub(NSX + '/d/+/' + CHAT.h + '/#', (s, i, t) => ingestDm(s, t, 'out'));
+    }
+    if(supTab()){
+      chatSub(iAmStaff() ? NSX + '/sp/#' : NSX + '/sp/' + CHAT.h + '/#', ingestSup);
+      if(iAmStaff()) chatSub(NSX + '/vp/#', onVp);
+    }
+    clearInterval(CHAT.pruneT); CHAT.pruneT = setInterval(() => { if(CHAT.open && CHAT.mode === 'support') schedSide(); }, 5000);
+    const start = CHAT.mode === 'support' && supTab() ? supItem(ACC.user) : !can('chat_read') ? supItem(ACC.user) : (CHAT.lastChat || GENERAL);
+    selectChannel(start);
     getIdentity().catch(() => flash('Chat-Schlüssel konnten nicht geladen werden. Prüfe die Verbindung.'));
   }
   function closeChat(){
+    if(typeof leaveVoice === 'function') leaveVoice();
     CHAT.subs.splice(0).forEach(f => hub.off(f));
     if(CHAT.curFilter){ hub.off(CHAT.curFilter); CHAT.curFilter = null; }
+    clearInterval(CHAT.pruneT);
     CHAT.open = false;
     if(CHAT.el) CHAT.el.hidden = true;
   }
@@ -6545,31 +6634,6 @@ var qrcode = function() {
     });
   }
   const savePriv = () => lsSet(PRIV_KEY + ACC.user, CHAT.priv.map(g => ({ id: g.id, name: g.name, key: g.key, by: g.by })));
-
-  // ---- Kanal wählen ----
-  function selectChannel(ch){
-    if(CHAT.curFilter){ hub.off(CHAT.curFilter); CHAT.curFilter = null; }
-    CHAT.cur = ch; CHAT.msgs = new Map(); CHAT.tomb = new Set(); CHAT.thread = null; CHAT.token++;
-    if(ch.kind !== 'dm'){
-      CHAT.curFilter = NSX + '/x/' + ch.id + '/#';
-      hub.on(CHAT.curFilter, onX);
-    }
-    if(ch.kind === 'own' && ch.by === ACC.user) publishOwnMeta(ch);
-    CHAT.el.classList.remove('side-open');
-    renderSide(); renderMain(true);
-  }
-  async function myOwnChannel(){
-    return { id: await ownChanId(ACC.user), kind: 'own', name: 'Mein Kanal', by: ACC.user };
-  }
-  async function publishOwnMeta(ch){
-    try{
-      if(CHAT.metas.has(ch.id) || !can('ownchan')) return;
-      const id = await getIdentity(); if(!id) return;
-      const o = { v: 1, id: ch.id, k: 'own', name: ACC.rec.dn || ACC.user, by: ACC.user, ts: Date.now() };
-      o.sig = await ecSignWith(id.sign, metaText(o));
-      hub.pub(NSX + '/m/' + ch.id, JSON.stringify(o));
-    }catch(e){}
-  }
 
   // ---- Kanal-Verzeichnis ----
   async function onMeta(str, idx, topic){
@@ -6597,19 +6661,26 @@ var qrcode = function() {
   }
 
   // ---- Nachrichten eines Kanals ----
-  async function onX(str, idx, topic){
+  const isTomb = m => { const b = CHAT.tomb.get(m.id); return b !== undefined && (b === '' || b === m.n); };
+  async function onX(str, idx, topic, arch){
     const ch = CHAT.cur;
-    if(!ch || ch.kind === 'dm') return;
+    if(!ch || ch.kind === 'dm' || ch.kind === 'sup') return;
     const parts = String(topic).split('/'), last = parts[parts.length - 1];
     if(parts[parts.length - 2] !== ch.id) return;
-    if(last.indexOf('del.') === 0){
-      if(!str || !OWN.signPub) return;
+    if(last.indexOf('del.') === 0){            // Löschvermerk (vom Autor oder vom Inhaber signiert)
+      if(!str) return;
       try{
-        const o = JSON.parse(str);
-        if(o && o.del === last.slice(4) && await ecVerify(OWN.signPub, o.sig, JSON.stringify(['del', ch.id, o.del, o.ts]))){ CHAT.tomb.add(o.del); schedRender(); }
+        const o = JSON.parse(str), mid = last.slice(4);
+        if(!o || o.v !== 1 || o.del !== mid || o.ch !== ch.id || !Number.isFinite(o.ts)) return;
+        let ok = false;
+        if(o.by){
+          if(NAME_RE.test(String(o.by))){ const pk = await peerKeys(o.by); ok = !!pk && !pk.bad && await ecVerify(pk.signPub, o.sig, delText(o)); }
+        } else ok = !!OWN.signPub && await ecVerify(OWN.signPub, o.sig, delText(o));
+        if(ok){ CHAT.tomb.set(mid, o.by || ''); schedRender(); schedArchive(); }
       }catch(e){}
       return;
     }
+    if(!arch) CHAT.netSeen.add(last);
     if(!str){ CHAT.msgs.delete(last); return schedRender(); }
     const token = CHAT.token;
     try{
@@ -6618,19 +6689,46 @@ var qrcode = function() {
       let b = o;
       if(ch.kind === 'priv') b = await decJson(ch.aes, o.iv, o.ct);
       const m = { id: last, ch: ch.id, n: String(b.n || ''), dn: String(b.dn || b.n || '').slice(0, 30), ts: Number(b.ts) || 0,
-                  t: String(b.t || '').slice(0, MSG_MAX_LEN), re: String(b.re || '').slice(0, 40), sig: String(b.sig || ''), topic: String(topic) };
-      if(!NAME_RE.test(m.n) || !m.ts || !m.t) return;
-      if(Date.now() - m.ts > MSG_TTL){ if(m.n === ACC.user) hub.pub(m.topic, ''); return; }
+                  t: String(b.t || '').slice(0, MSG_MAX_LEN), re: String(b.re || '').slice(0, 40), sig: String(b.sig || ''), topic: String(topic), raw: str };
+      if(b.im != null){ if(ch.kind !== 'priv' || m.re || !okImg(b.im)) return; m.im = b.im; }
+      if(b.gif != null){ if(m.re || !okGif(b.gif)) return; m.gif = b.gif; }
+      if(!NAME_RE.test(m.n) || !m.ts || (!m.t && !m.im && !m.gif)) return;
+      m.x = await extraOf(m);
       if(ch.kind === 'own' && !m.re && m.ch !== await ownChanId(m.n)) return;
       m.v = await verifyMsg(m);
       if(m.v === 'bad' || token !== CHAT.token) return;
       CHAT.msgs.set(m.id, m);
-      if(CHAT.msgs.size > MSG_KEEP){
-        const old = Array.from(CHAT.msgs.values()).sort((a, b) => a.ts - b.ts)[0];
-        CHAT.msgs.delete(old.id);
+      if(CHAT.msgs.size > MSG_KEEP){          // zuerst alte Beiträge ohne Kommentare verdrängen
+        const par = new Set(); CHAT.msgs.forEach(x => { if(x.re) par.add(x.re); });
+        const old = Array.from(CHAT.msgs.values()).filter(x => !x.re && !par.has(x.id)).sort((a, c) => a.ts - c.ts)[0];
+        if(old) CHAT.msgs.delete(old.id);
       }
-      schedRender();
+      schedRender(); schedArchive();
     }catch(e){}
+  }
+
+  // ---- Kommentare bleiben: lokales Archiv + erneutes Einspielen, falls die Server sie vergessen ----
+  const schedArchive = () => { clearTimeout(CHAT.archT); CHAT.archT = setTimeout(saveArchive, 2500); };
+  function saveArchive(){
+    const ch = CHAT.cur;
+    if(!ch || !ACC || ch.kind === 'dm' || ch.kind === 'sup') return;
+    const par = new Set(); CHAT.msgs.forEach(m => { if(m.re) par.add(m.re); });
+    const keep = Array.from(CHAT.msgs.values()).filter(m => !isTomb(m) && !m.im && m.raw && (m.re || par.has(m.id)))
+      .sort((a, b) => b.ts - a.ts).slice(0, 250).map(m => ({ t: m.topic, s: m.raw }));
+    lsSet(ARCH_KEY + ACC.user + ':' + ch.id, keep);
+  }
+  async function loadArchive(ch, token){
+    const arr = lsGet(ARCH_KEY + ACC.user + ':' + ch.id, []);
+    CHAT.arch = arr;
+    for(const e of arr){ if(token !== CHAT.token) return; await onX(e.s, 0, e.t, true); }
+    setTimeout(() => {
+      if(token !== CHAT.token || hub.up() === 0) return;
+      const now = Date.now(), par = new Set(); CHAT.msgs.forEach(m => { if(m.re) par.add(m.re); });
+      arr.forEach(e => { const id = e.t.split('/').pop(); if(!CHAT.netSeen.has(id) && !CHAT.tomb.has(id)) hub.pub(e.t, e.s); });
+      CHAT.msgs.forEach(m => {                 // eigene alte Beiträge ohne Kommentare aufräumen
+        if(m.n === ACC.user && !m.re && now - m.ts > MSG_TTL && !par.has(m.id)) hub.pub(m.topic, '');
+      });
+    }, 7000);
   }
 
   // ---- Direktnachrichten ----
@@ -6662,7 +6760,9 @@ var qrcode = function() {
       const b = await decJson(key, o.iv, o.ct);
       if(!b || b.n !== o.n) return;
       const m = { id: mid, ch: 'dm', n: o.n, dn: String(b.dn || o.n).slice(0, 30), ts: Number(b.ts) || 0, t: String(b.t || '').slice(0, MSG_MAX_LEN), re: '', v: 'ok', topic: String(topic) };
-      if(!m.ts || !m.t) return;
+      if(b.im != null){ if(!okImg(b.im)) return; m.im = b.im; }
+      if(b.gif != null){ if(!okGif(b.gif)) return; m.gif = b.gif; }
+      if(!m.ts || (!m.t && !m.im && !m.gif)) return;
       if(Date.now() - m.ts > MSG_TTL){ if(m.n === ACC.user) hub.pub(m.topic, ''); return; }
       const box = dmBox(peer);
       box.msgs.set(mid, m); box.last = Math.max(box.last, m.ts);
@@ -6671,13 +6771,18 @@ var qrcode = function() {
   }
 
   // ---- Senden ----
-  async function sendText(text, re){
+  async function sendText(text, re, extra){
     const ch = CHAT.cur;
+    extra = extra || {};
     text = String(text || '').trim().slice(0, MSG_MAX_LEN);
-    if(!ch || !text) return false;
+    if(!ch || (!text && !extra.im && !extra.gif)) return false;
+    if(ch.kind === 'sup') return sendSupport(text, extra);
     if(Date.now() - CHAT.lastSend < 1200){ flash('Nicht so schnell …'); return false; }
     const perm = ch.kind === 'dm' ? 'dm' : re ? 'comment' : ch.kind === 'own' ? 'ownchan' : 'chat_write';
     if(!can(perm)){ denied(perm); return false; }
+    if((extra.im || extra.gif) && !can('media')){ denied('media'); return false; }
+    if(extra.im && ((ch.kind !== 'priv' && ch.kind !== 'dm') || re)){ flash('Bilder gehen nur in privaten Gruppen und Direktnachrichten.'); return false; }
+    if(extra.gif && re){ flash('In Kommentaren sind nur Texte möglich.'); return false; }
     if(ch.kind === 'own' && !re && ch.by !== ACC.user){ flash('Hier kann nur @' + ch.by + ' Beiträge schreiben. Du kannst kommentieren.'); return false; }
     const id = await getIdentity();
     if(!id){ flash('Chat-Schlüssel nicht verfügbar. Bitte später erneut versuchen.'); return false; }
@@ -6687,35 +6792,654 @@ var qrcode = function() {
     if(ch.kind === 'dm'){
       const key = await dmAes(ch.peer, ['encrypt']);
       if(!key || key === 'bad'){ flash(key ? 'Der Schlüssel von @' + ch.peer + ' hat sich geändert – nichts gesendet.' : '@' + ch.peer + ' hat den Chat noch nicht benutzt.'); return false; }
-      const e = await encJson(key, { n: ACC.user, dn: dn, ts: ts, t: text });
+      const body = { n: ACC.user, dn: dn, ts: ts, t: text };
+      if(extra.im) body.im = extra.im;
+      if(extra.gif) body.gif = extra.gif;
+      const e = await encJson(key, body);
       const topic = NSX + '/d/' + await hashOf(ch.peer) + '/' + CHAT.h + '/' + mid;
       n = await hub.pub(topic, JSON.stringify({ v: 1, id: mid, n: ACC.user, to: ch.peer, iv: e.iv, ct: e.ct }));
-      if(n > 0){ const box = dmBox(ch.peer); box.msgs.set(mid, { id: mid, ch: 'dm', n: ACC.user, dn: dn, ts: ts, t: text, re: '', v: 'ok', topic: topic }); box.last = ts; }
+      if(n > 0){ const box = dmBox(ch.peer); box.msgs.set(mid, Object.assign({ id: mid, ch: 'dm', n: ACC.user, dn: dn, ts: ts, t: text, re: '', v: 'ok', topic: topic }, extra.im ? { im: extra.im } : {}, extra.gif ? { gif: extra.gif } : {})); box.last = ts; }
     } else {
       const m = { id: mid, ch: ch.id, n: ACC.user, ts: ts, t: text, re: re || '' };
+      if(extra.im) m.im = extra.im;
+      if(extra.gif) m.gif = extra.gif;
+      m.x = await extraOf(m);
       m.sig = await ecSignWith(id.sign, msgText(m));
       const topic = NSX + '/x/' + ch.id + '/' + mid;
       let payload;
       if(ch.kind === 'priv'){
-        const e = await encJson(ch.aes, { n: m.n, dn: dn, ts: ts, t: text, re: m.re, sig: m.sig });
+        const body = { n: m.n, dn: dn, ts: ts, t: text, re: m.re, sig: m.sig };
+        if(m.im) body.im = m.im;
+        if(m.gif) body.gif = m.gif;
+        const e = await encJson(ch.aes, body);
         payload = { v: 1, id: mid, ch: ch.id, iv: e.iv, ct: e.ct };
-      } else payload = { v: 1, id: mid, ch: ch.id, n: m.n, dn: dn, ts: ts, t: text, re: m.re, sig: m.sig };
-      n = await hub.pub(topic, JSON.stringify(payload));
-      if(n > 0) CHAT.msgs.set(mid, Object.assign({ dn: dn, v: 'ok', topic: topic }, m));
+      } else {
+        payload = { v: 1, id: mid, ch: ch.id, n: m.n, dn: dn, ts: ts, t: text, re: m.re, sig: m.sig };
+        if(m.gif) payload.gif = m.gif;
+      }
+      const raw = JSON.stringify(payload);
+      n = await hub.pub(topic, raw);
+      if(n > 0) CHAT.msgs.set(mid, Object.assign({ dn: dn, v: 'ok', topic: topic, raw: raw }, m));
     }
     if(n === 0){ flash('Keine Verbindung zum Sync-Netz – Nachricht nicht gesendet.'); return false; }
-    schedRender(); schedSide();
+    schedRender(); schedSide(); schedArchive();
     return true;
   }
   async function deleteMsg(m){
     if(m.n === ACC.user){
       await hub.pub(m.topic, '');
+      if(m.ch !== 'dm' && m.ch !== 'sup'){
+        const id = await getIdentity();
+        if(id){   // Löschvermerk, damit kein Gerät die Nachricht aus seinem Archiv wieder einspielt
+          const o = { v: 1, del: m.id, ch: m.ch, by: ACC.user, ts: Date.now() };
+          o.sig = await ecSignWith(id.sign, delText(o));
+          await hub.pub(NSX + '/x/' + m.ch + '/del.' + m.id, JSON.stringify(o));
+        }
+        CHAT.tomb.set(m.id, ACC.user);
+      }
       CHAT.msgs.delete(m.id); CHAT.dm.forEach(b => b.msgs.delete(m.id));
-    } else if(isOwner() && m.ch !== 'dm'){
+    } else if(isOwner() && m.ch !== 'dm' && m.ch !== 'sup'){
       if(!(await ownerDelMsg(m.ch, m.id))) return flash('Keine Verbindung zum Sync-Netz.');
-      CHAT.tomb.add(m.id);
+      CHAT.tomb.set(m.id, '');
     }
-    schedRender();
+    schedRender(); schedArchive();
+  }
+
+  // ---- Oberfläche ----
+  const schedRender = () => { clearTimeout(CHAT.renderT); CHAT.renderT = setTimeout(() => { renderMain(false); renderVoicePanel(); }, 80); };
+  const schedSide = () => { clearTimeout(CHAT.sideT); CHAT.sideT = setTimeout(renderSide, 120); };
+  const fmtTime = ts => {
+    const d = new Date(ts), t = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return new Date().toDateString() === d.toDateString() ? t : d.toLocaleDateString('de-DE') + ' ' + t;
+  };
+  const EMOJIS = ['😀','😂','🥹','😍','😎','🤔','😅','😭','😡','👍','👎','👏','🙏','💪','🎉','🔥','❤️','💯','✅','❌','👀','🙌','🤝','😴','🤯','🥳','😇','🤗','😬','🙄'];
+  const iAmStaff = () => !!ACC && (isOwnerName() || (STAFF.names.indexOf(ACC.user) >= 0 && can('support_staff')));
+  const supTab = () => can('support') || iAmStaff();
+
+  function buildShell(){
+    if(CHAT.el) return;
+    const el = document.createElement('div');
+    el.id = 'chatApp'; el.hidden = true;
+    el.innerHTML =
+      '<div class="chat-shell">' +
+        '<aside class="chat-side" id="chSide"></aside>' +
+        '<section class="chat-main">' +
+          '<header class="chat-head"><button class="chat-ico chat-burger" id="chBurger" type="button" aria-label="Kanäle">☰</button>' +
+            '<div class="chat-tabs" role="tablist"><button class="chat-tab on" id="tabChatBtn" type="button" role="tab" data-mode="chat">Chat</button>' +
+            '<button class="chat-tab" id="tabSupBtn" type="button" role="tab" data-mode="support">Support</button></div>' +
+            '<div class="chat-title" id="chTitle"></div><div class="chat-head-act" id="chHeadAct"></div>' +
+            '<button class="chat-ico" id="chClose" type="button" aria-label="Chat schließen">✕</button></header>' +
+          '<div class="chat-voice" id="chVoice" hidden></div>' +
+          '<div class="chat-list" id="chList" aria-live="polite"></div>' +
+          '<div class="chat-compose" id="chCompose"><div class="chat-pending" id="chPending" hidden></div>' +
+            '<div class="chat-emoji" id="chEmojiBox" hidden>' + EMOJIS.map(e => '<button type="button" data-e="' + e + '">' + e + '</button>').join('') + '</div>' +
+            '<div class="chat-compose-row">' +
+              '<button class="chat-ico" id="chEmoji" type="button" title="Emoji" aria-label="Emoji">😊</button>' +
+              '<button class="chat-ico chat-gifbtn" id="chGif" type="button" title="GIF von Tenor" aria-label="GIF">GIF</button>' +
+              '<button class="chat-ico" id="chAttach" type="button" title="Bild senden" aria-label="Bild senden">📎</button>' +
+              '<input type="file" id="chFile" accept="image/*" hidden>' +
+              '<textarea id="chInput" rows="1" maxlength="' + MSG_MAX_LEN + '" placeholder="Nachricht schreiben …"></textarea>' +
+              '<button class="add-btn" id="chSend" type="button">Senden</button></div></div>' +
+        '</section></div>';
+    document.body.appendChild(el);
+    CHAT.el = el;
+    $c('#chClose').addEventListener('click', closeChat);
+    $c('#chBurger').addEventListener('click', () => el.classList.toggle('side-open'));
+    $c('#chSend').addEventListener('click', doSend);
+    $c('#chInput').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); doSend(); } });
+    $c('#chList').addEventListener('click', listClick);
+    $c('#chHeadAct').addEventListener('click', headClick);
+    $c('#chSide').addEventListener('click', sideClick);
+    $c('#chVoice').addEventListener('click', voiceClick);
+    $c('.chat-tabs').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode); });
+    $c('#chEmoji').addEventListener('click', () => { const b = $c('#chEmojiBox'); b.hidden = !b.hidden; });
+    $c('#chEmojiBox').addEventListener('click', e => {
+      const b = e.target.closest('[data-e]'); if(!b) return;
+      const i = $c('#chInput'); i.value += b.dataset.e; i.focus(); $c('#chEmojiBox').hidden = true;
+    });
+    $c('#chAttach').addEventListener('click', () => $c('#chFile').click());
+    $c('#chFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if(f) pickImage(f); });
+    $c('#chGif').addEventListener('click', gifDialog);
+    $c('#chPending').addEventListener('click', e => { if(e.target.closest('[data-x]')){ CHAT.pending = null; renderPending(); } });
+    document.addEventListener('keydown', e => {
+      if(e.key !== 'Escape' || !CHAT.open) return;
+      const lb = $c('#chLight'); if(lb){ lb.remove(); return; }
+      if(!$c('#chDlg')) closeChat();
+    });
+  }
+  async function doSend(){
+    const inp = $c('#chInput');
+    const ok = await sendText(inp.value, CHAT.thread || '', CHAT.pending || {});
+    if(ok){ inp.value = ''; CHAT.pending = null; renderPending(); inp.focus(); }
+  }
+  function renderPending(){
+    const p = $c('#chPending');
+    if(!CHAT.pending){ p.hidden = true; p.innerHTML = ''; return; }
+    p.hidden = false;
+    p.innerHTML = (CHAT.pending.im ? '<img src="' + CHAT.pending.im + '" alt="Vorschau">' : '') + (CHAT.pending.gif ? gifHtml(CHAT.pending.gif) : '') +
+      '<button type="button" class="chat-ico" data-x="1" aria-label="Anhang entfernen">✕</button>';
+  }
+  async function pickImage(file){
+    if(!file || !/^image\//.test(file.type)) return flash('Das ist kein Bild.');
+    try{
+      const bmp = await createImageBitmap(file);
+      let scale = Math.min(1, 1280 / Math.max(bmp.width, bmp.height)), q = 0.82, out = '';
+      for(let i = 0; i < 10; i++){
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(bmp.width * scale)); c.height = Math.max(1, Math.round(bmp.height * scale));
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', q);
+        if(out.length <= 300000) break;
+        if(q > 0.5) q -= 0.12; else scale *= 0.8;
+      }
+      if(!okImg(out)) return flash('Das Bild ist zu groß.');
+      CHAT.pending = { im: out }; renderPending();
+    }catch(e){ flash('Das Bild konnte nicht gelesen werden.'); }
+  }
+  function gifDialog(){
+    if(!can('media')) return denied('media');
+    chatDialog('GIF von Tenor', '<p class="xfer-note">Die Tenor-Suche kann in Apps nicht mehr eingebunden werden (Google hat die Schnittstelle abgeschaltet). Such dir auf tenor.com ein GIF aus und füge hier den Link ein.</p>' +
+      '<button type="button" class="ghost-btn sm" id="dlgTenor">tenor.com öffnen ↗</button>' +
+      '<label class="fld">Link<input class="auth-input" id="dlgGif" placeholder="https://tenor.com/view/…-gif-123456789" autocomplete="off" spellcheck="false"></label>', 'Anhängen', () => {
+        const g = parseGif($c('#dlgGif').value);
+        if(!g) return 'Das ist kein gültiger Tenor-Link (z. B. https://tenor.com/view/…-gif-123456789).';
+        CHAT.pending = Object.assign({}, CHAT.pending && CHAT.pending.im ? { im: CHAT.pending.im } : {}, { gif: g }); renderPending();
+      });
+    $c('#dlgTenor').addEventListener('click', () => window.open('https://tenor.com/de/', '_blank', 'noopener'));
+  }
+
+  // ---- Seitenleiste ----
+  function setMode(mode){
+    if(mode === 'support' && !supTab()) return denied('support');
+    if(mode === 'chat' && !can('chat_read')) return denied('chat_read');
+    CHAT.mode = mode;
+    if(mode === 'support'){
+      if(CHAT.cur && CHAT.cur.kind !== 'sup') CHAT.lastChat = CHAT.cur;
+      const first = iAmStaff() ? (supTickets()[0] ? supItem(supTickets()[0].u) : supItem(ACC.user)) : supItem(ACC.user);
+      selectChannel(first);
+    } else selectChannel(CHAT.lastChat || GENERAL);
+  }
+  const supItem = u => ({ id: 'sup:' + u, kind: 'sup', u: u, name: u === ACC.user ? 'Mein Support-Chat' : '@' + u });
+  function supTickets(){
+    return Array.from(CHAT.sup.values()).filter(b => b.u !== ACC.user).sort((a, b) => b.last - a.last);
+  }
+  function updateTabs(){
+    const a = $c('#tabChatBtn'), b = $c('#tabSupBtn');
+    a.hidden = !can('chat_read'); b.hidden = !supTab();
+    a.classList.toggle('on', CHAT.mode === 'chat'); b.classList.toggle('on', CHAT.mode === 'support');
+  }
+  async function renderSide(){
+    if(!CHAT.open || !CHAT.el) return;
+    updateTabs();
+    const items = new Map();
+    const sideItem = (ch, label, extra) => {
+      items.set(ch.id, ch);
+      return '<button class="cs-item' + (CHAT.cur && CHAT.cur.id === ch.id ? ' on' : '') + '" type="button" data-ch="' + esc(ch.id) + '">' + label + (extra || '') + '</button>';
+    };
+    let h;
+    if(CHAT.mode === 'support'){
+      const now = Date.now();
+      CHAT.waiting.forEach((ts, u) => { if(now - ts > 15000) CHAT.waiting.delete(u); });
+      h = '<div class="cs-brand">SUPPORT</div><div class="cs-sec">Mein Anliegen</div>' + sideItem(supItem(ACC.user), '<span class="cs-hash">🛟</span> Mein Support-Chat');
+      if(iAmStaff()){
+        const tickets = supTickets(), seen = new Set();
+        h += '<div class="cs-sec">Anfragen (' + tickets.length + ')</div>';
+        h += tickets.map(b => { seen.add(b.u); return sideItem(supItem(b.u), '<span class="cs-hash">' + (CHAT.waiting.has(b.u) ? '📞' : '@') + '</span> ' + esc(b.u), '<small>' + esc(fmtTime(b.last)) + '</small>'); }).join('');
+        CHAT.waiting.forEach((ts, u) => { if(!seen.has(u)) h += sideItem(supItem(u), '<span class="cs-hash">📞</span> ' + esc(u), '<small>wartet</small>'); });
+        if(!tickets.length && !CHAT.waiting.size) h += '<div class="cs-note">Noch keine Anfragen.</div>';
+      } else h += '<div class="cs-note">Hier erreichst du das Support-Team und den Inhaber. Nur diese können mitlesen.</div>';
+    } else {
+      const mine = await myOwnChannel();
+      const pubs = Array.from(CHAT.metas.values()).filter(c => c.kind === 'pub').sort((a, b) => a.name.localeCompare(b.name));
+      const owns = Array.from(CHAT.metas.values()).filter(c => c.kind === 'own' && c.by !== ACC.user).sort((a, b) => a.name.localeCompare(b.name));
+      const dms = Array.from(CHAT.dm.values()).sort((a, b) => b.last - a.last);
+      const canMake = can('channel_create');
+      h = '<div class="cs-brand">CHAT</div><div class="cs-sec">Öffentlich</div>' +
+        sideItem(GENERAL, '<span class="cs-hash">#</span> allgemein') +
+        pubs.map(c => sideItem(c, '<span class="cs-hash">#</span> ' + esc(c.name))).join('') +
+        (owns.length ? '<div class="cs-sec">Kanäle von Nutzern</div>' + owns.map(c => sideItem(c, '<span class="cs-hash">★</span> ' + esc(c.name), '<small>@' + esc(c.by) + '</small>')).join('') : '') +
+        '<div class="cs-sec">Mein Bereich</div>' + sideItem(mine, '<span class="cs-hash">★</span> Mein Kanal') +
+        CHAT.priv.map(c => sideItem(c, '<span class="cs-hash">🔒</span> ' + esc(c.name))).join('') +
+        '<div class="cs-act">' + (canMake ? '<button type="button" class="ghost-btn sm" data-new="chan">+ Kanal</button><button type="button" class="ghost-btn sm" data-new="group">+ Gruppe</button>' : '') +
+        '<button type="button" class="ghost-btn sm" data-new="join">Beitreten</button></div>' +
+        '<div class="cs-sec">Direkt</div>' +
+        dms.map(b => sideItem({ id: 'dm:' + b.name, kind: 'dm', name: '@' + b.name, peer: b.name }, '<span class="cs-hash">@</span> ' + esc(b.name))).join('') +
+        '<div class="cs-act"><button type="button" class="ghost-btn sm" data-new="dm">+ Neue Nachricht</button></div>';
+    }
+    CHAT.items = items;
+    $c('#chSide').innerHTML = h;
+  }
+  function sideClick(ev){
+    const n = ev.target.closest('[data-new]');
+    if(n) return newDialog(n.dataset.new);
+    const b = ev.target.closest('[data-ch]');
+    if(b && CHAT.items.has(b.dataset.ch)) selectChannel(CHAT.items.get(b.dataset.ch));
+  }
+
+  // ---- Kanal wählen ----
+  function selectChannel(ch){
+    if(CHAT.curFilter){ hub.off(CHAT.curFilter); CHAT.curFilter = null; }
+    CHAT.cur = ch; CHAT.msgs = new Map(); CHAT.tomb = new Map(); CHAT.netSeen = new Set(); CHAT.arch = []; CHAT.thread = null; CHAT.pending = null; CHAT.token++;
+    CHAT.mode = ch.kind === 'sup' ? 'support' : 'chat';
+    if(CHAT.mode === 'chat') CHAT.lastChat = ch;
+    if(ch.kind !== 'dm' && ch.kind !== 'sup'){
+      CHAT.curFilter = NSX + '/x/' + ch.id + '/#';
+      hub.on(CHAT.curFilter, onX);
+      loadArchive(ch, CHAT.token);
+    }
+    if(ch.kind === 'own' && ch.by === ACC.user) publishOwnMeta(ch);
+    CHAT.el.classList.remove('side-open');
+    renderPending(); renderSide(); renderMain(true); renderVoicePanel();
+  }
+  async function myOwnChannel(){
+    return { id: await ownChanId(ACC.user), kind: 'own', name: 'Mein Kanal', by: ACC.user };
+  }
+  async function publishOwnMeta(ch){
+    try{
+      if(CHAT.metas.has(ch.id) || !can('ownchan')) return;
+      const id = await getIdentity(); if(!id) return;
+      const o = { v: 1, id: ch.id, k: 'own', name: ACC.rec.dn || ACC.user, by: ACC.user, ts: Date.now() };
+      o.sig = await ecSignWith(id.sign, metaText(o));
+      hub.pub(NSX + '/m/' + ch.id, JSON.stringify(o));
+    }catch(e){}
+  }
+
+  // ---- Nachrichtenliste ----
+  const avatar = n => '<div class="avatar ch-av" style="--hue:' + hueOf(n) + '">' + esc(n.charAt(0).toUpperCase()) + '</div>';
+  function msgHtml(m, o){
+    const isOwnerMsg = OWN.rec && m.n === OWN.rec.n;
+    const mine = m.n === ACC.user, cnt = o.count;
+    const staff = m.ch !== 'dm' && !isOwnerMsg && STAFF.names.indexOf(m.n) >= 0 && CHAT.cur && CHAT.cur.kind === 'sup';
+    return '<div class="ch-msg' + (o.reply ? ' reply' : '') + '" data-id="' + esc(m.id) + '">' + avatar(m.n) +
+      '<div class="ch-body"><div class="ch-meta"><b class="ch-name" data-user="' + esc(m.n) + '">' + esc(m.dn || m.n) + '</b>' +
+      (isOwnerMsg ? '<span class="tag">Inhaber</span>' : '') + (staff ? '<span class="tag">Support</span>' : '') +
+      (m.v === 'unk' ? '<span class="tag warnc" title="Absender konnte nicht überprüft werden">?</span>' : '') +
+      '<span class="ch-time">' + esc(fmtTime(m.ts)) + '</span></div>' +
+      (m.t ? '<div class="ch-text">' + esc(m.t) + '</div>' : '') +
+      (m.im ? '<img class="ch-img" data-a="zoom" src="' + m.im + '" alt="Bild von ' + esc(m.n) + '">' : '') +
+      (m.gif ? gifHtml(m.gif) : '') +
+      '<div class="ch-act">' +
+        (o.thread ? '<button type="button" data-a="thread">💬 ' + (cnt ? cnt + ' Kommentar' + (cnt > 1 ? 'e' : '') : 'Kommentieren') + '</button>' : '') +
+        (!mine && m.ch !== 'sup' && !String(m.ch).startsWith('sup:') ? '<button type="button" data-a="report">⚑ Melden</button>' : '') +
+        (m.ch !== 'sup' && (mine || (isOwner() && m.ch !== 'dm')) ? '<button type="button" data-a="del">Löschen</button>' : '') +
+      '</div></div></div>';
+  }
+  function chatMsgs(ch){
+    if(ch.kind === 'dm') return Array.from((CHAT.dm.get(ch.peer) || { msgs: new Map() }).msgs.values());
+    if(ch.kind === 'sup') return Array.from((CHAT.sup.get(ch.u) || { msgs: new Map() }).msgs.values());
+    return Array.from(CHAT.msgs.values());
+  }
+  function renderMain(forceBottom){
+    if(!CHAT.open || !CHAT.el || !CHAT.cur) return;
+    const ch = CHAT.cur, list = $c('#chList');
+    const near = forceBottom || (list.scrollHeight - list.scrollTop - list.clientHeight < 80);
+    const now = Date.now(), raw = chatMsgs(ch), counts = {};
+    raw.forEach(m => { if(m.re) counts[m.re] = (counts[m.re] || 0) + 1; });
+    // Beiträge mit Kommentaren und alle Kommentare bleiben; einfache Beiträge verschwinden nach 14 Tagen
+    const all = raw.filter(m => !isTomb(m) && (ch.kind === 'sup' ? now - m.ts < SUP_TTL : (m.re || now - m.ts < MSG_TTL || counts[m.id])))
+      .sort((a, b) => (a.ts - b.ts) || (a.id < b.id ? -1 : 1));
+    const parent = CHAT.thread ? all.find(m => m.id === CHAT.thread) : null;
+    if(CHAT.thread && !parent) CHAT.thread = null;
+    let title = ch.kind === 'dm' ? '@ ' + esc(ch.peer) : ch.kind === 'sup' ? '🛟 ' + esc(ch.u === ACC.user ? 'Mein Support-Chat' : 'Support · @' + ch.u)
+      : ch.kind === 'own' ? '★ ' + esc(ch.by === ACC.user ? 'Mein Kanal' : ch.name) : ch.kind === 'priv' ? '🔒 ' + esc(ch.name) : '# ' + esc(ch.name);
+    let html = '';
+    if(CHAT.thread){
+      const reps = all.filter(m => m.re === CHAT.thread);
+      html = '<button type="button" class="ghost-btn sm ch-back" data-a="back">← Zurück zum Kanal</button>' + msgHtml(parent, { thread: false }) +
+        '<div class="ch-sec">' + reps.length + ' Kommentar' + (reps.length === 1 ? '' : 'e') + '</div>' + reps.map(m => msgHtml(m, { reply: true })).join('');
+      title += ' · Kommentare';
+    } else {
+      const top = all.filter(m => !m.re);
+      const empty = ch.kind === 'sup'
+        ? (ch.u === ACC.user ? 'Beschreibe dein Anliegen. Nur der Inhaber und das Support-Team können mitlesen (Ende-zu-Ende verschlüsselt).' + (OWN.rec ? '' : '<br><br>Es gibt noch keinen Inhaber, daher ist der Support noch nicht erreichbar.') : 'Noch keine Nachrichten in dieser Anfrage.')
+        : 'Noch keine Nachrichten. Schreib die erste!';
+      html = top.length ? top.map(m => msgHtml(m, { thread: ch.kind !== 'dm' && ch.kind !== 'sup', count: counts[m.id] || 0 })).join('') : '<div class="ch-empty">' + empty + '</div>';
+    }
+    $c('#chTitle').innerHTML = title;
+    let act = '';
+    if(ch.kind === 'priv') act += '<button type="button" class="ghost-btn sm" data-h="invite">Einladungscode</button><button type="button" class="ghost-btn sm" data-h="leave">Verlassen</button>';
+    const meta = CHAT.metas.get(ch.id);
+    if(ch.kind === 'pub' && ch.id !== 'general' && meta && (meta.by === ACC.user || isOwner())) act += '<button type="button" class="ghost-btn sm danger-btn" data-h="delchan">Kanal löschen</button>';
+    $c('#chHeadAct').innerHTML = act;
+    list.innerHTML = html;
+    // Eingabefeld
+    const inp = $c('#chInput');
+    const canWrite = ch.kind === 'sup' ? (ch.u === ACC.user ? can('support') : iAmStaff())
+      : ch.kind === 'dm' ? can('dm') : CHAT.thread ? can('comment') : ch.kind === 'own' ? (ch.by === ACC.user && can('ownchan')) : can('chat_write');
+    const foreign = ch.kind === 'own' && ch.by !== ACC.user && !CHAT.thread;
+    $c('#chCompose').hidden = foreign;
+    inp.disabled = !canWrite; $c('#chSend').disabled = !canWrite;
+    inp.placeholder = !canWrite ? 'Dafür hast du keine Berechtigung.' : CHAT.thread ? 'Kommentar schreiben …' : ch.kind === 'dm' ? 'Nachricht an @' + ch.peer + ' …' : ch.kind === 'sup' ? 'Nachricht an das Support-Team …' : 'Nachricht schreiben …';
+    const media = canWrite && can('media') && !CHAT.thread;
+    $c('#chGif').hidden = !media;
+    $c('#chAttach').hidden = !(media && (ch.kind === 'priv' || ch.kind === 'dm'));
+    if(near) list.scrollTop = list.scrollHeight;
+  }
+  function listClick(ev){
+    const b = ev.target.closest('[data-a]'), nm = ev.target.closest('[data-user]');
+    if(nm && !b){
+      const u = nm.dataset.user;
+      if(u !== ACC.user && can('dm')) startDm(u);
+      return;
+    }
+    if(!b) return;
+    if(b.dataset.a === 'back'){ CHAT.thread = null; return renderMain(false); }
+    if(b.dataset.a === 'zoom'){
+      const lb = document.createElement('div'); lb.id = 'chLight'; lb.className = 'chat-light';
+      lb.innerHTML = '<img alt="Bild" src="' + b.src + '">'; lb.addEventListener('click', () => lb.remove()); CHAT.el.appendChild(lb); return;
+    }
+    const row = b.closest('[data-id]'); if(!row) return;
+    const m = chatMsgs(CHAT.cur).find(x => x.id === row.dataset.id); if(!m) return;
+    if(b.dataset.a === 'thread'){ CHAT.thread = m.id; renderMain(true); $c('#chInput').focus(); }
+    else if(b.dataset.a === 'del'){ if(confirm('Diese Nachricht löschen?')) deleteMsg(m); }
+    else if(b.dataset.a === 'report'){
+      if(!can('report')) return denied('report');
+      chatDialog('Melden', '<p class="xfer-note">Du meldest eine Nachricht von <b>@' + esc(m.n) + '</b> an den Inhaber:<br>„' + esc((m.t || (m.im ? '[Bild]' : '[GIF]')).slice(0, 160)) + '“</p>' +
+        '<label class="fld">Grund (optional)<textarea class="auth-input" id="dlgWhy" maxlength="300" rows="3"></textarea></label>', 'Melden',
+        () => sendReport(Object.assign({}, m, { t: m.t || (m.im ? '[Bild]' : '[GIF]') }), $c('#dlgWhy').value));
+    }
+  }
+  function startDm(peer){
+    dmBox(peer);
+    selectChannel({ id: 'dm:' + peer, kind: 'dm', name: '@' + peer, peer: peer });
+  }
+  async function headClick(ev){
+    const b = ev.target.closest('[data-h]'); if(!b) return;
+    const ch = CHAT.cur;
+    if(b.dataset.h === 'invite'){
+      const code = 'G1.' + toB64(U8(JSON.stringify({ i: ch.id, n: ch.name, k: ch.key })));
+      try{ await navigator.clipboard.writeText(code); flash('Einladungscode kopiert. Wer ihn hat, kann lesen und schreiben.'); }
+      catch(e){ chatDialog('Einladungscode', '<p class="xfer-note">Wer diesen Code hat, kann lesen und schreiben. Gib ihn nur an Personen weiter, die dabei sein sollen.</p><textarea class="auth-input" readonly rows="4">' + esc(code) + '</textarea>', null); }
+    } else if(b.dataset.h === 'leave'){
+      if(!confirm('Gruppe „' + ch.name + '“ auf diesem Gerät verlassen? Mit dem Einladungscode kannst du wieder beitreten.')) return;
+      CHAT.priv = CHAT.priv.filter(g => g.id !== ch.id); savePriv(); selectChannel(GENERAL);
+    } else if(b.dataset.h === 'delchan'){
+      if(!confirm('Kanal „' + ch.name + '“ für alle löschen?')) return;
+      const meta = CHAT.metas.get(ch.id);
+      if(meta && meta.by === ACC.user){ await hub.pub(NSX + '/m/' + ch.id, ''); CHAT.metas.delete(ch.id); selectChannel(GENERAL); }
+      else if(isOwner()){ if(await ownerDelChannel(ch.id)) selectChannel(GENERAL); else flash('Keine Verbindung zum Sync-Netz.'); }
+    }
+  }
+
+  // =========================================================
+  // Support: Chat mit dem Support-Team / Inhaber (Ende-zu-Ende verschlüsselt) und Sprachchat
+  // Wer im Support-Team ist, legt der Inhaber fest (Rolle mit dem Recht „Support-Team“).
+  // Die Liste ist vom Inhaber signiert. Jede Nachricht wird für alle Mitglieder des Teams, den
+  // Inhaber und den Absender einzeln verschlüsselt – andere Konten können nichts lesen.
+  // =========================================================
+  let STAFF = { rev: 0, names: [] };
+  const isStaffName = n => !!(OWN.rec && OWN.rec.n === n) || STAFF.names.indexOf(n) >= 0;
+  async function onStaffMsg(str){
+    if(!str) return;
+    let b; try{ b = JSON.parse(str); }catch(e){ return; }
+    if(!b || b.v !== 1 || !Number.isFinite(b.rev) || !Array.isArray(b.names) || typeof b.sig !== 'string') return;
+    if(!OWN.signPub){ PEND.staff = str; return; }
+    if(b.rev <= STAFF.rev) return;
+    if(!(await ecVerify(OWN.signPub, b.sig, JSON.stringify(['staff', b.rev, b.names.map(String)])))) return;
+    STAFF = { rev: b.rev, names: b.names.map(String).filter(n => NAME_RE.test(n)).slice(0, 30) };
+    lsSet(STAFF_KEY, { v: 1, rev: b.rev, names: b.names, sig: b.sig });
+    if(ACC){ applyPerms(); if(CHAT.open) schedSide(); ownerPaneRender(); }
+  }
+  async function ownerPublishStaff(){
+    if(!OWN.me) return;
+    const ids = new Set(ROLES.roles.filter(r => r.p.indexOf('support_staff') >= 0).map(r => r.id));
+    const names = [];
+    OWN.users.forEach(u => { const c = OWN.ctls.get(u.h); if(c && c.role && ids.has(c.role) && !c.banned) names.push(u.n); });
+    names.sort();
+    if(STAFF.rev && JSON.stringify(names) === JSON.stringify(STAFF.names)) return;
+    const b = { v: 1, rev: Math.max(STAFF.rev + 1, Date.now()), names: names.slice(0, 30) };
+    b.sig = await ecSignWith(OWN.me.sign, JSON.stringify(['staff', b.rev, b.names]));
+    if((await hub.pub(STAFF_TOPIC, JSON.stringify(b))) > 0){
+      STAFF = { rev: b.rev, names: b.names };
+      lsSet(STAFF_KEY, b);
+      ownerPaneRenderSoon();
+    }
+  }
+
+  function supBox(u){
+    if(!CHAT.sup.has(u)) CHAT.sup.set(u, { u: u, msgs: new Map(), last: 0 });
+    return CHAT.sup.get(u);
+  }
+  async function ingestSup(str, idx, topic){
+    try{
+      const parts = String(topic).split('/'), mid = parts[parts.length - 1], uH = parts[parts.length - 2];
+      if(!str){ CHAT.sup.forEach(b => b.msgs.delete(mid)); return schedRender(); }
+      const o = JSON.parse(str);
+      if(!o || o.v !== 1 || o.id !== mid || !NAME_RE.test(String(o.u)) || !NAME_RE.test(String(o.n)) || typeof o.ep !== 'string') return;
+      if(await hashOf(o.u) !== uH) return;
+      const w = o.k && o.k[CHAT.h];
+      if(!w) return;
+      const id = await getIdentity(); if(!id) return;
+      const dk = await dhKey(await crypto.subtle.deriveBits({ name: 'ECDH', public: await importPub(o.ep, EC_DH, []) }, id.dh, 256), ['decrypt']);
+      const kk = await decJson(dk, w.iv, w.ct);
+      const aes = await crypto.subtle.importKey('raw', fromB64(kk.k), 'AES-GCM', false, ['decrypt']);
+      const b = await decJson(aes, o.iv, o.ct);
+      if(!b || b.n !== o.n) return;
+      if(o.n !== o.u && !isStaffName(o.n)) return;       // nur der Besitzer der Anfrage oder das Team darf schreiben
+      const m = { id: mid, ch: 'sup', n: o.n, dn: String(b.dn || o.n).slice(0, 30), ts: Number(b.ts) || 0, t: String(b.t || '').slice(0, MSG_MAX_LEN), re: '', sig: String(b.sig || ''), topic: String(topic) };
+      if(b.gif != null){ if(!okGif(b.gif)) return; m.gif = b.gif; }
+      if(!m.ts || (!m.t && !m.gif) || Date.now() - m.ts > SUP_TTL) return;
+      m.x = await extraOf(m);
+      const pk = await peerKeys(m.n);
+      m.v = !pk ? 'unk' : pk.bad ? 'bad' : (await ecVerify(pk.signPub, m.sig, msgText({ ch: 'sup:' + o.u, id: mid, n: m.n, ts: m.ts, t: m.t, re: '', x: m.x }))) ? 'ok' : 'bad';
+      if(m.v === 'bad') return;
+      const box = supBox(o.u);
+      box.msgs.set(mid, m); box.last = Math.max(box.last, m.ts);
+      schedSide(); schedRender();
+    }catch(e){}
+  }
+  async function sendSupport(text, extra){
+    const ch = CHAT.cur, u = ch.u;
+    if(!(u === ACC.user ? can('support') : iAmStaff())){ denied('support'); return false; }
+    if(extra.im){ flash('Im Support gehen keine Bilder, aber GIFs.'); return false; }
+    if(extra.gif && !can('media')){ denied('media'); return false; }
+    if(Date.now() - CHAT.lastSend < 1200){ flash('Nicht so schnell …'); return false; }
+    const id = await getIdentity();
+    if(!id){ flash('Chat-Schlüssel nicht verfügbar. Bitte später erneut versuchen.'); return false; }
+    const mid = newMid(), ts = Date.now(), dn = ACC.rec.dn || ACC.user;
+    const names = Array.from(new Set([u, ACC.user].concat(OWN.rec ? [OWN.rec.n] : [], STAFF.names)));
+    const body = { n: ACC.user, dn: dn, ts: ts, t: text };
+    if(extra.gif) body.gif = extra.gif;
+    const sm = { ch: 'sup:' + u, id: mid, n: ACC.user, ts: ts, t: text, re: '', gif: extra.gif };
+    sm.x = await extraOf(sm);
+    body.sig = await ecSignWith(id.sign, msgText(sm));
+    const K = crypto.getRandomValues(new Uint8Array(32));
+    const e = await encJson(await crypto.subtle.importKey('raw', K, 'AES-GCM', false, ['encrypt']), body);
+    const eph = await crypto.subtle.generateKey(EC_DH, true, ['deriveBits']);
+    const keys = {}; let others = 0;
+    for(const r of names){
+      const pk = await peerKeys(r);
+      if(!pk || pk.bad) continue;
+      const dk = await dhKey(await crypto.subtle.deriveBits({ name: 'ECDH', public: pk.ecdhPub }, eph.privateKey, 256), ['encrypt']);
+      const wr = await encJson(dk, { k: toB64(K) });
+      keys[await hashOf(r)] = { iv: wr.iv, ct: wr.ct };
+      if(r !== ACC.user) others++;
+    }
+    if(!others){ flash('Das Support-Team ist noch nicht erreichbar (kein Inhaber oder noch kein Chat-Schlüssel).'); return false; }
+    CHAT.lastSend = Date.now();
+    const topic = NSX + '/sp/' + await hashOf(u) + '/' + mid;
+    const n = await hub.pub(topic, JSON.stringify({ v: 1, id: mid, n: ACC.user, u: u, ep: await pubRaw(eph.publicKey), iv: e.iv, ct: e.ct, k: keys }));
+    if(n === 0){ flash('Keine Verbindung zum Sync-Netz – Nachricht nicht gesendet.'); return false; }
+    const box = supBox(u);
+    box.msgs.set(mid, Object.assign({ id: mid, ch: 'sup', n: ACC.user, dn: dn, ts: ts, t: text, re: '', v: 'ok', topic: topic }, extra.gif ? { gif: extra.gif } : {}));
+    box.last = ts;
+    schedRender(); schedSide();
+    return true;
+  }
+
+  // ---- Sprachchat (WebRTC, Signalisierung verschlüsselt über dieselben Server) ----
+  const VOICE = { on: false, uName: '', room: '', pid: '', stream: null, muted: false, peers: new Map(), seen: new Set(), hb: null, subs: [] };
+  const RTC_CFG = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+  const inRoomOk = n => n === VOICE.uName || isStaffName(n);
+  const stateLabel = p => ({ connected: 'verbunden', connecting: 'verbindet …', new: 'verbindet …', failed: 'keine Verbindung', disconnected: 'unterbrochen', closed: 'beendet' }[p.state] || 'verbindet …');
+
+  async function joinVoice(u){
+    if(VOICE.on) return;
+    if(!can('voice')) return denied('voice');
+    if(!(u === ACC.user ? can('support') : iAmStaff())) return denied('support');
+    if(!navigator.mediaDevices || !window.RTCPeerConnection) return flash('Dein Browser unterstützt keinen Sprachchat.');
+    let stream;
+    try{ stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch(e){ return flash('Kein Zugriff auf das Mikrofon. Erlaube es in den Browser-Einstellungen.'); }
+    const id = await getIdentity();
+    if(!id){ stream.getTracks().forEach(t => t.stop()); return flash('Chat-Schlüssel nicht verfügbar.'); }
+    VOICE.stream = stream; VOICE.uName = u; VOICE.room = await hashOf(u); VOICE.pid = randomId().slice(0, 8);
+    VOICE.muted = false; VOICE.peers = new Map(); VOICE.seen = new Set(); VOICE.on = true;
+    const sub = (f, fn) => { hub.on(f, fn); VOICE.subs.push(f); };
+    sub(NSX + '/vs/' + VOICE.room + '/' + CHAT.h, onVs);
+    if(!iAmStaff()) sub(NSX + '/vp/' + VOICE.room, onVp);
+    sendPresence();
+    VOICE.hb = setInterval(voiceTick, 4000);
+    renderVoicePanel();
+  }
+  function sendPresence(leave){
+    if(!VOICE.room) return;
+    hub.pub(NSX + '/vp/' + VOICE.room, JSON.stringify({ v: 1, n: ACC.user, pid: VOICE.pid, m: VOICE.muted, ts: Date.now(), l: leave ? 1 : 0 }), true);
+  }
+  function voiceTick(){
+    if(!VOICE.on) return;
+    sendPresence();
+    const now = Date.now();
+    VOICE.peers.forEach(p => { if(now - p.ts > 15000) dropPeer(p.pid); });
+    renderVoicePanel();
+  }
+  function dropPeer(pid){
+    const p = VOICE.peers.get(pid); if(!p) return;
+    try{ if(p.pc) p.pc.close(); }catch(e){}
+    if(p.audio){ p.audio.srcObject = null; p.audio.remove(); }
+    VOICE.peers.delete(pid);
+  }
+  function leaveVoice(){
+    if(!VOICE.on) return;
+    sendPresence(true);
+    clearInterval(VOICE.hb);
+    Array.from(VOICE.peers.keys()).forEach(dropPeer);
+    if(VOICE.stream) VOICE.stream.getTracks().forEach(t => t.stop());
+    VOICE.subs.splice(0).forEach(f => hub.off(f));
+    VOICE.on = false; VOICE.stream = null; VOICE.room = '';
+    renderVoicePanel();
+  }
+  async function onVp(str, idx, topic){
+    if(!str) return;
+    let o; try{ o = JSON.parse(str); }catch(e){ return; }
+    const room = String(topic).split('/').pop();
+    if(!o || o.v !== 1 || !NAME_RE.test(String(o.n)) || typeof o.pid !== 'string' || o.pid.length > 16 || !Number.isFinite(o.ts) || Math.abs(Date.now() - o.ts) > 30000) return;
+    if(ACC && o.n !== ACC.user && !isStaffName(o.n) && room === await hashOf(o.n)){   // eine Person wartet in ihrem Raum
+      if(o.l) CHAT.waiting.delete(o.n); else CHAT.waiting.set(o.n, Date.now());
+      schedSide();
+    }
+    if(!VOICE.on || room !== VOICE.room || o.pid === VOICE.pid || o.n === ACC.user || !inRoomOk(o.n)) return;
+    let p = VOICE.peers.get(o.pid);
+    if(o.l){ if(p){ dropPeer(o.pid); renderVoicePanel(); } return; }
+    if(!p){
+      p = { pid: o.pid, n: o.n, muted: !!o.m, ts: Date.now(), pc: null, audio: null, cands: [], state: 'new', localMute: false };
+      VOICE.peers.set(o.pid, p);
+      sendPresence();                         // damit uns der andere sofort sieht
+      if(VOICE.pid < o.pid) startCall(p);     // die kleinere ID ruft an
+    } else { p.muted = !!o.m; p.ts = Date.now(); }
+    renderVoicePanel();
+  }
+  function makePc(p){
+    const pc = new RTCPeerConnection(RTC_CFG);
+    VOICE.stream.getTracks().forEach(t => pc.addTrack(t, VOICE.stream));
+    pc.onicecandidate = ev => { if(ev.candidate) sigSend(p, { type: 'cand', cand: ev.candidate.toJSON() }); };
+    pc.ontrack = ev => {
+      if(!p.audio){ p.audio = document.createElement('audio'); p.audio.autoplay = true; p.audio.setAttribute('playsinline', ''); document.body.appendChild(p.audio); }
+      p.audio.srcObject = ev.streams[0]; p.audio.muted = !!p.localMute; p.audio.play().catch(() => {});
+      renderVoicePanel();
+    };
+    pc.onconnectionstatechange = () => { p.state = pc.connectionState; renderVoicePanel(); };
+    p.pc = pc;
+    return pc;
+  }
+  async function sigSend(p, msg){
+    try{
+      const key = await dmAes(p.n, ['encrypt']);
+      if(!key || key === 'bad') return;
+      const e = await encJson(key, Object.assign({ from: VOICE.pid, to: p.pid }, msg));
+      hub.pub(NSX + '/vs/' + VOICE.room + '/' + await hashOf(p.n), JSON.stringify({ v: 1, id: newMid(), n: ACC.user, iv: e.iv, ct: e.ct }), true);
+    }catch(e){}
+  }
+  async function startCall(p){
+    try{
+      const pc = makePc(p);
+      const off = await pc.createOffer();
+      await pc.setLocalDescription(off);
+      sigSend(p, { type: 'offer', sdp: { type: off.type, sdp: off.sdp } });
+    }catch(e){ console.error(e); }
+  }
+  async function flushCands(p){
+    const c = p.cands.splice(0);
+    for(const x of c) await p.pc.addIceCandidate(x).catch(() => {});
+  }
+  async function onVs(str){
+    if(!str || !VOICE.on) return;
+    try{
+      const o = JSON.parse(str);
+      if(!o || o.v !== 1 || typeof o.id !== 'string' || VOICE.seen.has(o.id) || !NAME_RE.test(String(o.n)) || o.n === ACC.user || !inRoomOk(o.n)) return;
+      VOICE.seen.add(o.id);
+      if(VOICE.seen.size > 500) VOICE.seen = new Set(Array.from(VOICE.seen).slice(-200));
+      const key = await dmAes(o.n, ['decrypt']);
+      if(!key || key === 'bad') return;
+      const b = await decJson(key, o.iv, o.ct);
+      if(!b || b.to !== VOICE.pid || typeof b.from !== 'string') return;
+      let p = VOICE.peers.get(b.from);
+      if(!p){ p = { pid: b.from, n: o.n, muted: false, ts: Date.now(), pc: null, audio: null, cands: [], state: 'new', localMute: false }; VOICE.peers.set(b.from, p); }
+      if(p.n !== o.n) return;
+      if(b.type === 'offer'){
+        const pc = p.pc || makePc(p);
+        await pc.setRemoteDescription(b.sdp);
+        await flushCands(p);
+        const ans = await pc.createAnswer();
+        await pc.setLocalDescription(ans);
+        sigSend(p, { type: 'answer', sdp: { type: ans.type, sdp: ans.sdp } });
+      } else if(b.type === 'answer' && p.pc){
+        await p.pc.setRemoteDescription(b.sdp);
+        await flushCands(p);
+      } else if(b.type === 'cand'){
+        if(p.pc && p.pc.remoteDescription) await p.pc.addIceCandidate(b.cand).catch(() => {}); else p.cands.push(b.cand);
+      }
+    }catch(e){ console.error(e); }
+  }
+  function toggleMute(){
+    if(!VOICE.on) return;
+    VOICE.muted = !VOICE.muted;
+    VOICE.stream.getAudioTracks().forEach(t => { t.enabled = !VOICE.muted; });
+    sendPresence();
+    renderVoicePanel();
+  }
+  function renderVoicePanel(){
+    const box = $c('#chVoice'); if(!box) return;
+    const ch = CHAT.cur;
+    const show = VOICE.on || (!!ch && ch.kind === 'sup' && can('voice'));
+    box.hidden = !show;
+    if(!show) return;
+    let h;
+    if(!VOICE.on){
+      const u = ch.u, waiting = u !== ACC.user && CHAT.waiting.has(u);
+      h = '<div class="vc-row"><span>🎙 Sprachchat' + (waiting ? ' · @' + esc(u) + ' wartet' : '') + '</span>' +
+        '<button class="add-btn" data-v="join" type="button">' + (u === ACC.user ? 'Sprachchat mit dem Support starten' : 'Sprachchat beitreten') + '</button></div>';
+    } else {
+      const peers = Array.from(VOICE.peers.values());
+      h = '<div class="vc-row"><span>🎙 Sprachchat mit ' + (VOICE.uName === ACC.user ? 'dem Support' : '@' + esc(VOICE.uName)) + '</span><span class="vc-btns">' +
+        '<button class="ghost-btn sm' + (VOICE.muted ? ' on' : '') + '" data-v="mute" type="button" aria-pressed="' + VOICE.muted + '">' + (VOICE.muted ? '🔇 Stumm – aufheben' : '🎤 Stumm schalten') + '</button>' +
+        '<button class="ghost-btn sm danger-btn" data-v="leave" type="button">Auflegen</button></span></div>' +
+        '<div class="vc-peers"><div class="vc-peer"><b>Du</b> <span class="vc-ic">' + (VOICE.muted ? '🔇' : '🎤') + '</span></div>' +
+        peers.map(p => '<div class="vc-peer"><b>@' + esc(p.n) + '</b> <span class="vc-ic">' + (p.muted ? '🔇' : '🎤') + '</span> <small>' + esc(stateLabel(p)) + '</small>' +
+          ' <button class="chat-ico vc-pm" data-v="pm" data-pid="' + esc(p.pid) + '" type="button" title="Diese Person bei mir stumm schalten" aria-pressed="' + p.localMute + '">' + (p.localMute ? '🔕' : '🔈') + '</button></div>').join('') +
+        (peers.length ? '' : '<div class="vc-peer"><small>Warte, bis jemand vom Support beitritt …</small></div>') + '</div>';
+    }
+    box.innerHTML = h;
+  }
+  function voiceClick(ev){
+    const b = ev.target.closest('[data-v]'); if(!b) return;
+    if(b.dataset.v === 'join') joinVoice(CHAT.cur.u);
+    else if(b.dataset.v === 'leave') leaveVoice();
+    else if(b.dataset.v === 'mute') toggleMute();
+    else if(b.dataset.v === 'pm'){
+      const p = VOICE.peers.get(b.dataset.pid);
+      if(p){ p.localMute = !p.localMute; if(p.audio) p.audio.muted = p.localMute; renderVoicePanel(); }
+    }
   }
 
   // ---- Melden ----
@@ -6755,7 +7479,7 @@ var qrcode = function() {
   }
   async function ownerDelMsg(ch, mid){
     const o = { v: 1, del: mid, ch: ch, ts: Date.now() };
-    o.sig = await ecSignWith(OWN.me.sign, JSON.stringify(['del', ch, mid, o.ts]));
+    o.sig = await ecSignWith(OWN.me.sign, delText(o));
     return (await hub.pub(NSX + '/x/' + ch + '/del.' + mid, JSON.stringify(o))) > 0;
   }
   async function ownerDelChannel(id){
@@ -6764,178 +7488,6 @@ var qrcode = function() {
     const ok = (await hub.pub(NSX + '/m/' + id, JSON.stringify(o))) > 0;
     if(ok){ CHAT.chdel.add(id); lsSet(CHDEL_KEY, Array.from(CHAT.chdel).slice(-200)); CHAT.metas.delete(id); }
     return ok;
-  }
-
-  // ---- Oberfläche ----
-  const schedRender = () => { clearTimeout(CHAT.renderT); CHAT.renderT = setTimeout(() => renderMain(false), 80); };
-  const schedSide = () => { clearTimeout(CHAT.sideT); CHAT.sideT = setTimeout(renderSide, 120); };
-  const fmtTime = ts => {
-    const d = new Date(ts), t = pad(d.getHours()) + ':' + pad(d.getMinutes());
-    return new Date().toDateString() === d.toDateString() ? t : d.toLocaleDateString('de-DE') + ' ' + t;
-  };
-
-  function buildShell(){
-    if(CHAT.el) return;
-    const el = document.createElement('div');
-    el.id = 'chatApp'; el.hidden = true;
-    el.innerHTML =
-      '<div class="chat-shell">' +
-        '<aside class="chat-side" id="chSide"></aside>' +
-        '<section class="chat-main">' +
-          '<header class="chat-head"><button class="chat-ico chat-burger" id="chBurger" type="button" aria-label="Kanäle">☰</button>' +
-            '<div class="chat-title" id="chTitle"></div><div class="chat-head-act" id="chHeadAct"></div>' +
-            '<button class="chat-ico" id="chClose" type="button" aria-label="Chat schließen">✕</button></header>' +
-          '<div class="chat-list" id="chList" aria-live="polite"></div>' +
-          '<div class="chat-compose" id="chCompose"><textarea id="chInput" rows="1" maxlength="' + MSG_MAX_LEN + '" placeholder="Nachricht schreiben …"></textarea>' +
-            '<button class="add-btn" id="chSend" type="button">Senden</button></div>' +
-        '</section></div>';
-    document.body.appendChild(el);
-    CHAT.el = el;
-    $c('#chClose').addEventListener('click', closeChat);
-    $c('#chBurger').addEventListener('click', () => el.classList.toggle('side-open'));
-    $c('#chSend').addEventListener('click', doSend);
-    $c('#chInput').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); doSend(); } });
-    $c('#chList').addEventListener('click', listClick);
-    $c('#chHeadAct').addEventListener('click', headClick);
-    $c('#chSide').addEventListener('click', sideClick);
-    document.addEventListener('keydown', e => { if(e.key === 'Escape' && CHAT.open && !$c('#chDlg')) closeChat(); });
-  }
-  async function doSend(){
-    const inp = $c('#chInput');
-    const ok = await sendText(inp.value, CHAT.thread || '');
-    if(ok){ inp.value = ''; inp.focus(); }
-  }
-  async function renderSide(){
-    if(!CHAT.open || !CHAT.el) return;
-    const items = new Map();
-    const sideItem = (ch, label, extra) => {
-      items.set(ch.id, ch);
-      return '<button class="cs-item' + (CHAT.cur && CHAT.cur.id === ch.id ? ' on' : '') + '" type="button" data-ch="' + esc(ch.id) + '">' + label + (extra || '') + '</button>';
-    };
-    const mine = await myOwnChannel();
-    const pubs = Array.from(CHAT.metas.values()).filter(c => c.kind === 'pub').sort((a, b) => a.name.localeCompare(b.name));
-    const owns = Array.from(CHAT.metas.values()).filter(c => c.kind === 'own' && c.by !== ACC.user).sort((a, b) => a.name.localeCompare(b.name));
-    const dms = Array.from(CHAT.dm.values()).sort((a, b) => b.last - a.last);
-    const canMake = can('channel_create');
-    let h = '<div class="cs-brand">CHAT</div><div class="cs-sec">Öffentlich</div>' +
-      sideItem(GENERAL, '<span class="cs-hash">#</span> allgemein') +
-      pubs.map(c => sideItem(c, '<span class="cs-hash">#</span> ' + esc(c.name))).join('') +
-      (owns.length ? '<div class="cs-sec">Kanäle von Nutzern</div>' + owns.map(c => sideItem(c, '<span class="cs-hash">★</span> ' + esc(c.name), '<small>@' + esc(c.by) + '</small>')).join('') : '') +
-      '<div class="cs-sec">Mein Bereich</div>' + sideItem(mine, '<span class="cs-hash">★</span> Mein Kanal') +
-      CHAT.priv.map(c => sideItem(c, '<span class="cs-hash">🔒</span> ' + esc(c.name))).join('') +
-      '<div class="cs-act">' + (canMake ? '<button type="button" class="ghost-btn sm" data-new="chan">+ Kanal</button><button type="button" class="ghost-btn sm" data-new="group">+ Gruppe</button>' : '') +
-      '<button type="button" class="ghost-btn sm" data-new="join">Beitreten</button></div>' +
-      '<div class="cs-sec">Direkt</div>' +
-      dms.map(b => sideItem({ id: 'dm:' + b.name, kind: 'dm', name: '@' + b.name, peer: b.name }, '<span class="cs-hash">@</span> ' + esc(b.name))).join('') +
-      '<div class="cs-act"><button type="button" class="ghost-btn sm" data-new="dm">+ Neue Nachricht</button></div>';
-    CHAT.items = items;
-    $c('#chSide').innerHTML = h;
-  }
-  function sideClick(ev){
-    const n = ev.target.closest('[data-new]');
-    if(n) return newDialog(n.dataset.new);
-    const b = ev.target.closest('[data-ch]');
-    if(b && CHAT.items.has(b.dataset.ch)) selectChannel(CHAT.items.get(b.dataset.ch));
-  }
-
-  const avatar = n => '<div class="avatar ch-av" style="--hue:' + hueOf(n) + '">' + esc(n.charAt(0).toUpperCase()) + '</div>';
-  function msgHtml(m, o){
-    const isOwnerMsg = OWN.rec && m.n === OWN.rec.n;
-    const mine = m.n === ACC.user;
-    const cnt = o.count;
-    return '<div class="ch-msg' + (o.reply ? ' reply' : '') + '" data-id="' + esc(m.id) + '">' + avatar(m.n) +
-      '<div class="ch-body"><div class="ch-meta"><b class="ch-name" data-user="' + esc(m.n) + '">' + esc(m.dn || m.n) + '</b>' +
-      (isOwnerMsg ? '<span class="tag">Inhaber</span>' : '') +
-      (m.v === 'unk' ? '<span class="tag warnc" title="Absender konnte nicht überprüft werden">?</span>' : '') +
-      '<span class="ch-time">' + esc(fmtTime(m.ts)) + '</span></div>' +
-      '<div class="ch-text">' + esc(m.t) + '</div>' +
-      '<div class="ch-act">' +
-        (o.thread ? '<button type="button" data-a="thread">💬 ' + (cnt ? cnt + ' Kommentar' + (cnt > 1 ? 'e' : '') : 'Kommentieren') + '</button>' : '') +
-        (!mine ? '<button type="button" data-a="report">⚑ Melden</button>' : '') +
-        (mine || (isOwner() && m.ch !== 'dm') ? '<button type="button" data-a="del">Löschen</button>' : '') +
-      '</div></div></div>';
-  }
-  function renderMain(forceBottom){
-    if(!CHAT.open || !CHAT.el || !CHAT.cur) return;
-    const ch = CHAT.cur, list = $c('#chList'), thread = CHAT.thread;
-    const near = forceBottom || (list.scrollHeight - list.scrollTop - list.clientHeight < 80);
-    const now = Date.now();
-    const all = (ch.kind === 'dm' ? Array.from((CHAT.dm.get(ch.peer) || { msgs: new Map() }).msgs.values()) : Array.from(CHAT.msgs.values()))
-      .filter(m => !CHAT.tomb.has(m.id) && now - m.ts < MSG_TTL).sort((a, b) => (a.ts - b.ts) || (a.id < b.id ? -1 : 1));
-    const parent = thread ? all.find(m => m.id === thread) : null;
-    if(thread && !parent) CHAT.thread = null;
-    let title = ch.kind === 'dm' ? '@ ' + esc(ch.peer) : ch.kind === 'own' ? '★ ' + esc(ch.by === ACC.user ? 'Mein Kanal' : ch.name) : ch.kind === 'priv' ? '🔒 ' + esc(ch.name) : '# ' + esc(ch.name);
-    let html = '';
-    if(CHAT.thread){
-      const reps = all.filter(m => m.re === CHAT.thread);
-      html = '<button type="button" class="ghost-btn sm ch-back" data-a="back">← Zurück zum Kanal</button>' + msgHtml(parent, { thread: false }) +
-        '<div class="ch-sec">' + reps.length + ' Kommentar' + (reps.length === 1 ? '' : 'e') + '</div>' +
-        reps.map(m => msgHtml(m, { reply: true })).join('');
-      title += ' · Kommentare';
-    } else {
-      const top = all.filter(m => !m.re), counts = {};
-      all.forEach(m => { if(m.re) counts[m.re] = (counts[m.re] || 0) + 1; });
-      html = top.length ? top.map(m => msgHtml(m, { thread: ch.kind !== 'dm', count: counts[m.id] || 0 })).join('')
-        : '<div class="ch-empty">Noch keine Nachrichten. Schreib die erste!</div>';
-    }
-    $c('#chTitle').innerHTML = title;
-    // Kopfzeilen-Aktionen
-    let act = '';
-    if(ch.kind === 'priv') act += '<button type="button" class="ghost-btn sm" data-h="invite">Einladungscode</button><button type="button" class="ghost-btn sm" data-h="leave">Verlassen</button>';
-    const meta = CHAT.metas.get(ch.id);
-    if(ch.kind === 'pub' && ch.id !== 'general' && meta && (meta.by === ACC.user || isOwner())) act += '<button type="button" class="ghost-btn sm danger-btn" data-h="delchan">Kanal löschen</button>';
-    $c('#chHeadAct').innerHTML = act;
-    list.innerHTML = html;
-    // Eingabefeld
-    const inp = $c('#chInput'), canWrite = ch.kind === 'dm' ? can('dm')
-      : CHAT.thread ? can('comment') : ch.kind === 'own' ? (ch.by === ACC.user && can('ownchan')) : can('chat_write');
-    const foreign = ch.kind === 'own' && ch.by !== ACC.user && !CHAT.thread;
-    $c('#chCompose').hidden = foreign;
-    inp.disabled = !canWrite; $c('#chSend').disabled = !canWrite;
-    inp.placeholder = !canWrite ? 'Dafür hast du keine Berechtigung.' : CHAT.thread ? 'Kommentar schreiben …' : ch.kind === 'dm' ? 'Nachricht an @' + ch.peer + ' …' : 'Nachricht schreiben …';
-    if(near) list.scrollTop = list.scrollHeight;
-  }
-  function listClick(ev){
-    const b = ev.target.closest('[data-a]'), nm = ev.target.closest('[data-user]');
-    if(nm && !b){
-      const u = nm.dataset.user;
-      if(u !== ACC.user && can('dm')) startDm(u);
-      return;
-    }
-    if(!b) return;
-    if(b.dataset.a === 'back'){ CHAT.thread = null; return renderMain(false); }
-    const row = b.closest('[data-id]'); if(!row) return;
-    const all = CHAT.cur.kind === 'dm' ? Array.from((CHAT.dm.get(CHAT.cur.peer) || { msgs: new Map() }).msgs.values()) : Array.from(CHAT.msgs.values());
-    const m = all.find(x => x.id === row.dataset.id); if(!m) return;
-    if(b.dataset.a === 'thread'){ CHAT.thread = m.id; renderMain(true); $c('#chInput').focus(); }
-    else if(b.dataset.a === 'del'){ if(confirm('Diese Nachricht löschen?')) deleteMsg(m); }
-    else if(b.dataset.a === 'report'){
-      if(!can('report')) return denied('report');
-      chatDialog('Melden', '<p class="xfer-note">Du meldest eine Nachricht von <b>@' + esc(m.n) + '</b> an den Inhaber:<br>„' + esc(m.t.slice(0, 160)) + '“</p>' +
-        '<label class="fld">Grund (optional)<textarea class="auth-input" id="dlgWhy" maxlength="300" rows="3"></textarea></label>', 'Melden',
-        () => sendReport(m, $c('#dlgWhy').value));
-    }
-  }
-  function startDm(peer){
-    dmBox(peer);
-    selectChannel({ id: 'dm:' + peer, kind: 'dm', name: '@' + peer, peer: peer });
-  }
-  async function headClick(ev){
-    const b = ev.target.closest('[data-h]'); if(!b) return;
-    const ch = CHAT.cur;
-    if(b.dataset.h === 'invite'){
-      const code = 'G1.' + toB64(U8(JSON.stringify({ i: ch.id, n: ch.name, k: ch.key })));
-      try{ await navigator.clipboard.writeText(code); flash('Einladungscode kopiert. Wer ihn hat, kann lesen und schreiben.'); }
-      catch(e){ chatDialog('Einladungscode', '<p class="xfer-note">Wer diesen Code hat, kann lesen und schreiben. Gib ihn nur an Personen weiter, die dabei sein sollen.</p><textarea class="auth-input" readonly rows="4">' + esc(code) + '</textarea>', null); }
-    } else if(b.dataset.h === 'leave'){
-      if(!confirm('Gruppe „' + ch.name + '“ auf diesem Gerät verlassen? Mit dem Einladungscode kannst du wieder beitreten.')) return;
-      CHAT.priv = CHAT.priv.filter(g => g.id !== ch.id); savePriv(); selectChannel(GENERAL);
-    } else if(b.dataset.h === 'delchan'){
-      if(!confirm('Kanal „' + ch.name + '“ für alle löschen?')) return;
-      const meta = CHAT.metas.get(ch.id);
-      if(meta && meta.by === ACC.user){ await hub.pub(NSX + '/m/' + ch.id, ''); CHAT.metas.delete(ch.id); selectChannel(GENERAL); }
-      else if(isOwner()){ if(await ownerDelChannel(ch.id)) selectChannel(GENERAL); else flash('Keine Verbindung zum Sync-Netz.'); }
-    }
   }
 
   // ---- kleine Dialoge im Chat ----
@@ -7007,6 +7559,78 @@ var qrcode = function() {
     if(announce) flash('Gruppe erstellt. Über „Einladungscode“ oben holst du den Code für deine Leute.');
   }
   document.getElementById('chatBtn').addEventListener('click', openChat);
+
+  // =========================================================
+  // Datenschutzerklärung (Fenster, vor und nach der Anmeldung erreichbar)
+  // >>> HIER die Angaben des Verantwortlichen eintragen. <<<
+  // =========================================================
+  const LEGAL = {
+    name: '',      // z. B. 'Max Mustermann'
+    address: '',   // z. B. 'Musterstraße 1, 99999 Musterstadt'
+    email: ''      // z. B. 'datenschutz@beispiel.de'
+  };
+  const ppVal = (v, hint) => v ? esc(v) : '<mark class="pp-todo">[' + hint + ' eintragen]</mark>';
+  function privacyHtml(){
+    return '' +
+      '<p class="pp-note">Stand: Dezember 2026. Diese Erklärung beschreibt, welche Daten MISSION // TASKS verarbeitet.</p>' +
+      '<h3>1. Verantwortlicher</h3>' +
+      '<p>' + ppVal(LEGAL.name, 'Name') + '<br>' + ppVal(LEGAL.address, 'Anschrift') + '<br>E-Mail: ' + ppVal(LEGAL.email, 'E-Mail-Adresse') + '</p>' +
+
+      '<h3>2. Überblick</h3>' +
+      '<p>Die App läuft vollständig in deinem Browser. Es gibt keinen eigenen Server. Zum Synchronisieren, Chatten und Telefonieren nutzt sie öffentliche Server von Drittanbietern (siehe Abschnitt 4). Daten, die in der App gespeichert werden, sind – soweit unten nicht anders beschrieben – verschlüsselt.</p>' +
+
+      '<h3>3. Welche Daten wir verarbeiten und warum</h3>' +
+      '<p><b>Konto.</b> Benutzername, Anzeigename, Zeitpunkt der Erstellung und ein aus deinem Passwort abgeleiteter Prüfwert. Dein Passwort selbst wird weder gespeichert noch übertragen. Der Kontoeintrag liegt auf den Servern unter einem Namen, der aus deinem Benutzernamen abgeleitet ist. Wer deinen Benutzernamen kennt, kann ihn technisch abrufen – wähle deshalb ein starkes Passwort. Zweck: Konto und Anmeldung. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>' +
+      '<p><b>Aufgaben und Einstellungen.</b> Deine Aufgaben werden Ende-zu-Ende-verschlüsselt synchronisiert. Betreiber und Server können sie nicht lesen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>' +
+      '<p><b>Chat.</b> Nachrichten in öffentlichen Kanälen und Kommentare sind für alle Nutzer lesbar und zeigen Benutzername, Anzeigename und Uhrzeit. Nachrichten in privaten Gruppen sind mit dem Gruppenschlüssel verschlüsselt, Direktnachrichten Ende-zu-Ende. Für die Server sichtbar bleibt, wer mit wem schreibt. Bilder (als verkleinertes JPEG) und GIF-Links sind Teil der Nachricht. Nachrichten werden nach 14 Tagen nicht mehr angezeigt; die Server können sie länger vorhalten. Eigene Nachrichten kannst du löschen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>' +
+      '<p><b>Support-Chat.</b> Nachrichten an das Support-Team sind verschlüsselt und nur für dich, den Inhaber und die Mitglieder des Support-Teams lesbar. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>' +
+      '<p><b>Sprachchat.</b> Das Mikrofon wird nur nach deiner Freigabe im Browser genutzt. Die Sprache wird direkt zwischen den Teilnehmern übertragen (WebRTC) und von uns nicht aufgezeichnet. Dabei werden deine IP-Adresse an die anderen Teilnehmer und an Google-STUN-Server übermittelt. Rechtsgrundlage: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du durch Beitreten und die Freigabe im Browser erteilst und durch Verlassen widerrufst.</p>' +
+      '<p><b>Meldungen, Abmahnungen und Sperren.</b> Meldest du eine Nachricht, erhält der Inhaber verschlüsselt: deinen Benutzernamen, den gemeldeten Benutzernamen, die Nachricht und deinen Grund. Abmahnungen, Sperren und Rollen werden zum Konto gespeichert. Zweck: Schutz vor Missbrauch und Durchsetzung der Regeln. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren Betrieb).</p>' +
+      '<p><b>Speicherung im Browser.</b> Die App speichert Sitzung, Schlüssel, Einstellungen und Aufgaben im lokalen Speicher deines Browsers. Das ist für den Betrieb erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Es gibt keine Werbe- oder Tracking-Cookies.</p>' +
+
+      '<h3>4. Empfänger und Drittanbieter</h3>' +
+      '<ul>' +
+      '<li><b>Öffentliche MQTT-Server</b> (HiveMQ: broker.hivemq.com, EMQX: broker.emqx.io, Eclipse Mosquitto: test.mosquitto.org) übertragen und speichern die oben genannten, überwiegend verschlüsselten Daten. Sie sehen dabei deine IP-Adresse und Verbindungsdaten. Die Server können sich außerhalb der EU befinden.</li>' +
+      '<li><b>Google</b> (Schriftarten von fonts.googleapis.com und fonts.gstatic.com, STUN-Server für den Sprachchat) erhält deine IP-Adresse.</li>' +
+      '<li><b>Tenor / Google</b> (tenor.com) erhält deine IP-Adresse, sobald ein GIF angezeigt wird.</li>' +
+      '</ul>' +
+      '<p>Dabei kann es zu Übermittlungen in Drittländer (z. B. USA) kommen. Grundlage sind, soweit vorhanden, Angemessenheitsbeschlüsse oder Standardvertragsklauseln der Anbieter.</p>' +
+
+      '<h3>5. Speicherdauer</h3>' +
+      '<p>Kontodaten und Aufgaben bleiben, bis du dein Konto löschst (Konto → Daten). Chat-Nachrichten werden nach 14 Tagen ausgeblendet oder früher von dir gelöscht. Meldungen löscht der Betreiber, sobald sie erledigt sind. Die Server der Drittanbieter können Daten unabhängig davon länger oder kürzer speichern.</p>' +
+
+      '<h3>6. Deine Rechte</h3>' +
+      '<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). Du kannst der Verarbeitung auf Grundlage berechtigter Interessen jederzeit widersprechen (Art. 21 DSGVO) und eine erteilte Einwilligung mit Wirkung für die Zukunft widerrufen. Wende dich dazu an die oben genannte Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesdatenschutzbeauftragten deines Bundeslandes.</p>' +
+      '<p>Du bist nicht verpflichtet, die Daten anzugeben. Ohne sie kannst du die App aber nicht mit Konto, Chat und Synchronisation nutzen.</p>';
+  }
+  // Reste einer früheren Version (Geräte-Kennung) aus dem Browser entfernen
+  try{ localStorage.removeItem('mission_vis_v1'); localStorage.removeItem('mission_dban_v1'); }catch(e){}
+  let ppOpener = null;
+  function openPrivacy(){
+    let el = document.getElementById('privacyModal');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'privacyModal'; el.className = 'pp-ov'; el.hidden = true;
+      el.innerHTML = '<div class="pp-card" role="dialog" aria-modal="true" aria-labelledby="ppTitle">' +
+        '<div class="pp-head"><h2 id="ppTitle">Datenschutzerklärung</h2><button type="button" class="chat-ico" id="ppClose" aria-label="Schließen">✕</button></div>' +
+        '<div class="pp-body" id="ppBody" tabindex="0"></div></div>';
+      document.body.appendChild(el);
+      el.querySelector('#ppClose').addEventListener('click', closePrivacy);
+      el.addEventListener('click', e => { if(e.target === el) closePrivacy(); });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape' && !el.hidden) closePrivacy(); });
+    }
+    ppOpener = document.activeElement;
+    el.querySelector('#ppBody').innerHTML = privacyHtml();
+    el.hidden = false;
+    el.querySelector('#ppBody').scrollTop = 0;
+    el.querySelector('#ppClose').focus();
+  }
+  function closePrivacy(){
+    const el = document.getElementById('privacyModal');
+    if(el) el.hidden = true;
+    if(ppOpener && ppOpener.focus) try{ ppOpener.focus(); }catch(e){}
+  }
+  ['authPrivacyBtn', 'privacyBtn'].forEach(id => { const b = document.getElementById(id); if(b) b.addEventListener('click', openPrivacy); });
 
 
   // ---- Start ----
